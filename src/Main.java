@@ -1,174 +1,90 @@
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 public class Main {
     public static void main(String[] args) {
-
-        JFrame window = new JFrame("Menu");
-        window.setSize(1000, 800);
-        window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-
-///              CardLayout
-        CardLayout cardLayout = new CardLayout();
-        JPanel container = new JPanel(cardLayout);
-
-///           Push-Ups Panel
-        PushUpsPanel pushUpsPanel = new PushUpsPanel(cardLayout,container);
-        container.add(pushUpsPanel, "Push-Ups");
-
-///           PullUpsPanel
-        PullUpsPanel pullUpsPanel = new PullUpsPanel(cardLayout,container);
-        container.add(pullUpsPanel, "Pull-Ups");
-
-        AddPushUps addPushUps = new AddPushUps(cardLayout,container);
-        container.add(addPushUps, "Add Push-Ups");
-
-///           CaloriesPanel
-        CaloriesPanel caloriesPanel = new CaloriesPanel(cardLayout, container);
-        container.add(caloriesPanel, "Calories");
-
-        RunningPanel runningPanel = new RunningPanel(cardLayout, container);
-        container.add(runningPanel, "Running");
-
-        RemovePushUps removePushUps = new RemovePushUps(cardLayout, container);
-        container.add(removePushUps, "Remove Push-Ups");
-
-        ShowPushUpsInformation showPushUpsInformation = new ShowPushUpsInformation(cardLayout, container);
-        container.add(showPushUpsInformation, "Show Push-Ups Information");
-
-        AddPullUps addPullUps = new AddPullUps(cardLayout, container);
-        container.add(addPullUps, "Add Pull-Ups");
-
-        RemovePullUps removePullUps = new RemovePullUps(cardLayout, container);
-        container.add(removePullUps, "Remove Pull-Ups");
-
-        ShowPullUpsInformation showPullUpsInformation = new ShowPullUpsInformation(cardLayout, container);
-        container.add(showPullUpsInformation,"Show Pull-Ups Information");
-
-        AddCalories addCalories = new AddCalories(cardLayout, container);
-        container.add(addCalories, "Add calories");
-
-        RemoveCalories removeCalories = new RemoveCalories(cardLayout, container);
-        container.add(removeCalories, "Remove calories");
-
-        ShowCaloriesInfo showCaloriesInfo = new ShowCaloriesInfo(cardLayout, container);
-        container.add(showCaloriesInfo, "Show calories information");
-
-        AverageCalories averageCalories = new AverageCalories(cardLayout,container);
-        container.add(averageCalories, "Average calories");
-
-        AddSteps addSteps = new AddSteps(cardLayout, container);
-        container.add(addSteps, "Add steps");
-
-        RemoveSteps removeSteps = new RemoveSteps(cardLayout, container);
-        container.add(removeSteps,"Remove steps");
-
-        ShowSteps showSteps = new ShowSteps(cardLayout, container);
-        container.add(showSteps,"Show steps");
-
-///            Panel for Buttons
-        JPanel panel = new JPanel();
-        panel.setLayout(new GridLayout(1, 4, 45, 0));
-        panel.setBorder(BorderFactory.createEmptyBorder(90, 30, 0, 30)); //A little change by Buttons.
-
-
-///             Panel for Tabel
-        JPanel secondPanel = new JPanel();
-        secondPanel.setLayout(new GridLayout(1, 1));
-
-//----------------------------------------------------------------------------------
-
-////            String [] dataUps_CalloriesArr  That is just an array for JTable.
-        String[] dataUps_CalloriesArr = {
-                "Day:",
-                "Push-Ups",
-                "Pull-Ups",
-                "Running",
-                "Calories"
-        };
-
-
-        Object[][] data = {
-                {"          MONDAY", 20, 12, 2000, 3000},
-                {"          TUESDAY", 25, 28, 1500, 4500},
-                {"          WEDNESDAY", 30, 10, 3500, 5000},
-                {"          THURSDAY", 50, 23, 3020, 3500},
-                {"          FRIDAY", 80, 50, 4000, 2000},
-                {"          SATURDAY", 75, 45, 3800, 2300},
-                {"          SUNDAY", 30, 15, 1800, 3500}
-        }; //// That is also an array for JTable.
-        ///And of cource i have added days for beauty
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-///             Buttons and ActionListener
-        JButton pushupsButton = new JButton("Push-Ups");
-        pushupsButton.addActionListener(event -> {
-            cardLayout.show(container, "Push-Ups");
+        SwingUtilities.invokeLater(() -> {
+            UiTheme.install();
+            JFrame window = new JFrame("Fitness Tracker");
+            window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            window.setContentPane(createContent());
+            window.setMinimumSize(new Dimension(960, 720));
+            window.setSize(1180, 820);
+            window.setLocationRelativeTo(null);
+            window.setVisible(true);
         });
+    }
 
-        JButton pullupsButton = new JButton("Pull-Ups");
-        pullupsButton.addActionListener(event -> {
-            cardLayout.show(container, "Pull-Ups");
-        });
+    public static JPanel createContent() {
+        CardLayout cards = new CardLayout();
+        JPanel container = new JPanel(cards);
+        Map<String, JButton> navigation = new LinkedHashMap<>();
+        JPanel sidebar = new JPanel();
+        sidebar.setBackground(UiTheme.SIDEBAR);
+        sidebar.setLayout(new BoxLayout(sidebar, BoxLayout.Y_AXIS));
+        sidebar.setBorder(BorderFactory.createEmptyBorder(36, 20, 28, 20));
+        sidebar.setPreferredSize(new Dimension(210, 0));
+        sidebar.add(UiTheme.label("FITNESS /", 23, Font.BOLD, Color.WHITE));
+        sidebar.add(Box.createVerticalStrut(8));
+        sidebar.add(UiTheme.label("A little stronger, every day.", 12, Font.PLAIN, UiTheme.SIDEBAR_TEXT));
+        sidebar.add(Box.createVerticalStrut(52));
+        sidebar.add(UiTheme.label("YOUR WORKSPACE", 10, Font.BOLD, UiTheme.SIDEBAR_TEXT));
+        sidebar.add(Box.createVerticalStrut(16));
+        String[][] links = {{"Main", "Overview"}, {"Push-Ups", "Push-ups"},
+                {"Pull-Ups", "Pull-ups"}, {"Calories", "Calories"}, {"Running", "Steps"}};
+        for (String[] link : links) {
+            JButton button = UiTheme.button(link[1], false);
+            button.setHorizontalAlignment(SwingConstants.LEFT);
+            button.setMaximumSize(new Dimension(Integer.MAX_VALUE, 46));
+            button.addActionListener(event -> cards.show(container, link[0]));
+            navigation.put(link[0], button);
+            sidebar.add(button);
+            sidebar.add(Box.createVerticalStrut(8));
+        }
+        sidebar.add(Box.createVerticalGlue());
+        sidebar.add(UiTheme.label("ONE WEEK AT A TIME", 10, Font.BOLD, UiTheme.SIDEBAR_TEXT));
+        sidebar.add(Box.createVerticalStrut(9));
+        sidebar.add(UiTheme.label("Build your own momentum.", 12, Font.PLAIN, UiTheme.SIDEBAR_TEXT));
 
-        JButton calloriesButton = new JButton("Calories");
-        calloriesButton.addActionListener(event -> {
-            cardLayout.show(container, "Calories");
+        addScreen(container, "Main", new DashBoardPanel(cards, container), "Main", navigation);
+        addScreen(container, "Push-Ups", new PushUpsPanel(cards, container), "Push-Ups", navigation);
+        addScreen(container, "Pull-Ups", new PullUpsPanel(cards, container), "Pull-Ups", navigation);
+        addScreen(container, "Calories", new CaloriesPanel(cards, container), "Calories", navigation);
+        addScreen(container, "Running", new RunningPanel(cards, container), "Running", navigation);
+        addScreen(container, "Add Push-Ups", new AddPushUps(cards, container), "Push-Ups", navigation);
+        addScreen(container, "Remove Push-Ups", new RemovePushUps(cards, container), "Push-Ups", navigation);
+        addScreen(container, "Show Push-Ups Information", new ShowPushUpsInformation(cards, container), "Push-Ups", navigation);
+        addScreen(container, "Add Pull-Ups", new AddPullUps(cards, container), "Pull-Ups", navigation);
+        addScreen(container, "Remove Pull-Ups", new RemovePullUps(cards, container), "Pull-Ups", navigation);
+        addScreen(container, "Show Pull-Ups Information", new ShowPullUpsInformation(cards, container), "Pull-Ups", navigation);
+        addScreen(container, "Add calories", new AddCalories(cards, container), "Calories", navigation);
+        addScreen(container, "Remove calories", new RemoveCalories(cards, container), "Calories", navigation);
+        addScreen(container, "Show calories information", new ShowCaloriesInfo(cards, container), "Calories", navigation);
+        addScreen(container, "Average calories", new AverageCalories(cards, container), "Calories", navigation);
+        addScreen(container, "Add steps", new AddSteps(cards, container), "Running", navigation);
+        addScreen(container, "Remove steps", new RemoveSteps(cards, container), "Running", navigation);
+        addScreen(container, "Show steps", new ShowSteps(cards, container), "Running", navigation);
+        JPanel shell = new JPanel(new BorderLayout());
+        shell.add(sidebar, BorderLayout.WEST);
+        shell.add(container, BorderLayout.CENTER);
+        cards.show(container, "Main");
+        UiTheme.selectNavigation(navigation, "Main");
+        return shell;
+    }
 
-        });
-
-            JButton runningButton = new JButton("Running");
-            runningButton.addActionListener(event -> {
-                cardLayout.show(container, "Running");
-
-        });
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-///                 Tracker Table
-        JTable trakerTabel = new JTable(data, dataUps_CalloriesArr) { ///Create an Table and adding arrays.
-
-            /// @Override for bannig
+    private static void addScreen(JPanel container, String route, JPanel screen, String section,
+                                  Map<String, JButton> navigation) {
+        screen.setName(route);
+        screen.addComponentListener(new ComponentAdapter() {
             @Override
-            public boolean isCellEditable(int row, int column) {
-                return false;
-            }   ///That is an another thing to cannot change anything in Table
-        };
-
-///             And creating an Empty Border.
-        JScrollPane scrollPane = new JScrollPane(trakerTabel);
-        scrollPane.setBorder(BorderFactory.createEmptyBorder(350, 50, 0, 50));
-
-
-///          BorderLayout and adding every buttons variable
-        panel.add(pushupsButton);
-        panel.add(pullupsButton);
-        panel.add(calloriesButton);
-        panel.add(runningButton);
-
-        secondPanel.add(scrollPane);
-
-//--------------------------------------------------------------------------------------
-
-///          Panel for adding button´s panel and table´s panel
-        JPanel mainPanel = new JPanel(new BorderLayout());
-        mainPanel.add(panel, BorderLayout.NORTH);
-        mainPanel.add(secondPanel, BorderLayout.CENTER);
-
-//--------------------------------------------------------------------------------------
-///           Adding mainPanel in container
-        container.add(mainPanel, "Main");
-//--------------------------------------------------------------------------------------
-
-///           Finally, adding container in JFrame "window". And show container by "cardLayout"
-        window.add(container);
-        cardLayout.show(container, "Main");
-
-//////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-
-
-        window.setVisible(true);
+            public void componentShown(ComponentEvent event) {
+                UiTheme.selectNavigation(navigation, section);
+            }
+        });
+        container.add(screen, route);
     }
 }

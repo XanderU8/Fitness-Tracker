@@ -1,5 +1,7 @@
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 
 public class Main {
     public static void main(String[] args) {
@@ -94,13 +96,13 @@ public class Main {
 
 
         Object[][] data = {
-                {"          MONDAY", 0, 0, 0, 0},
-                {"          TUESDAY", 0, 0, 0, 0},
-                {"          WEDNESDAY", 0, 0, 0, 0},
-                {"          THURSDAY", 0, 0, 0, 0},
-                {"          FRIDAY", 0, 0, 0, 0},
-                {"          SATURDAY", 0, 0, 0, 0},
-                {"          SUNDAY", 0, 0, 0, 0}
+                {"         MONDAY", addPushUps.pushUpsPerWeek[0], addPullUps.pullUpsPerWeek[0], addSteps.stepsPerWeek[0], addCalories.caloriesPerWeek[0]},
+                {"         TUESDAY", addPushUps.pushUpsPerWeek[1], addPullUps.pullUpsPerWeek[1], addSteps.stepsPerWeek[1], addCalories.caloriesPerWeek[1]},
+                {"         WEDNESDAY", addPushUps.pushUpsPerWeek[2], addPullUps.pullUpsPerWeek[2], addSteps.stepsPerWeek[2], addCalories.caloriesPerWeek[2]},
+                {"         THURSDAY", addPushUps.pushUpsPerWeek[3], addPullUps.pullUpsPerWeek[3], addSteps.stepsPerWeek[3], addCalories.caloriesPerWeek[3]},
+                {"         FRIDAY", addPushUps.pushUpsPerWeek[4], addPullUps.pullUpsPerWeek[4], addSteps.stepsPerWeek[4], addCalories.caloriesPerWeek[4]},
+                {"         SATURDAY", addPushUps.pushUpsPerWeek[5], addPullUps.pullUpsPerWeek[5], addSteps.stepsPerWeek[5], addCalories.caloriesPerWeek[5]},
+                {"         SUNDAY", addPushUps.pushUpsPerWeek[6], addPullUps.pullUpsPerWeek[6], addSteps.stepsPerWeek[6], addCalories.caloriesPerWeek[6]}
         }; //// That is also an array for JTable.
         ///And of cource i have added days for beauty
 
@@ -123,9 +125,9 @@ public class Main {
 
         });
 
-            JButton runningButton = new JButton("Running");
-            runningButton.addActionListener(event -> {
-                cardLayout.show(container, "Running");
+        JButton runningButton = new JButton("Running");
+        runningButton.addActionListener(event -> {
+            cardLayout.show(container, "Running");
 
         });
 
@@ -163,7 +165,22 @@ public class Main {
         JPanel mainPanel = new JPanel(new BorderLayout());
         mainPanel.add(panel, BorderLayout.NORTH);
         mainPanel.add(secondPanel, BorderLayout.CENTER);
+        mainPanel.addComponentListener(new ComponentAdapter() {
 
+        @Override
+        public void componentShown(ComponentEvent event){
+            for (int i = 0; i<7; i++){
+
+                trakerTabel.setValueAt(addPushUps.pushUpsPerWeek[i], i,1);
+
+                trakerTabel.setValueAt(addPullUps.pullUpsPerWeek[i], i,2);
+
+                trakerTabel.setValueAt(addSteps.stepsPerWeek[i], i,3);
+
+                trakerTabel.setValueAt(addCalories.caloriesPerWeek[i], i,4);
+            }
+        }
+        });
 //--------------------------------------------------------------------------------------
 ///           Adding mainPanel in container
         container.add(mainPanel, "Main");
@@ -174,7 +191,7 @@ public class Main {
         cardLayout.show(container, "Main");
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////
-        
+
         window.setVisible(true);
     }
 }

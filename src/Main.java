@@ -2,6 +2,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
+import java.awt.event.ComponentListener;
 
 public class Main {
     public static void main(String[] args) {
@@ -14,12 +15,24 @@ public class Main {
         CardLayout cardLayout = new CardLayout();
         JPanel container = new JPanel(cardLayout);
 
+        JLabel showAveragePushUps = new JLabel();
+
+        JLabel showAveragePullUps = new JLabel();
+
+        JLabel showAverageSteps = new JLabel();
+
+        JLabel showAverageCalories = new JLabel();
+
+        JPanel averagePanel = new JPanel();
+        averagePanel.setLayout(new GridLayout(4,1,0,0));
+
 ///           Push-Ups Panel
-        PushUpsPanel pushUpsPanel = new PushUpsPanel(cardLayout,container);
-        container.add(pushUpsPanel, "Push-Ups");
+
+
 
 ///           PullUpsPanel
         PullUpsPanel pullUpsPanel = new PullUpsPanel(cardLayout,container);
+
         container.add(pullUpsPanel, "Pull-Ups");
 
         AddPushUps addPushUps = new AddPushUps(cardLayout,container);
@@ -68,6 +81,8 @@ public class Main {
         ShowSteps showSteps = new ShowSteps(cardLayout, container, addSteps.stepsPerWeek);
         container.add(showSteps,"Show steps");
 
+        PushUpsPanel pushUpsPanel = new PushUpsPanel(cardLayout,container);
+        container.add(pushUpsPanel, "Push-Ups");
 ///            Panel for Buttons
         JPanel panel = new JPanel();
         panel.setLayout(new GridLayout(1, 4, 45, 0));
@@ -80,9 +95,28 @@ public class Main {
         secondPanel.setLayout(new BorderLayout(20,20));
 //----------------------------------------------------------------------------------
 
-        JLabel showAverage = new JLabel("Average: ");
-        showAverage.setFont(new Font("Arial", Font.BOLD, 35));
-        showAverage.setHorizontalAlignment(SwingConstants.CENTER);
+
+
+
+        showAveragePushUps.setText("Average Push-Ups: ");
+        showAveragePushUps.setFont(new Font("Arial", Font.BOLD, 28));
+        showAveragePushUps.setHorizontalAlignment(SwingConstants.CENTER);
+
+        showAveragePullUps.setText("Average Pull-Ups: ");
+        showAveragePullUps.setFont(new Font("Arial", Font.BOLD, 28));
+        showAveragePullUps.setHorizontalAlignment(SwingConstants.CENTER);
+
+        showAverageSteps.setText("Average Steps: ");
+        showAverageSteps.setFont(new Font("Arial", Font.BOLD, 28));
+        showAverageSteps.setHorizontalAlignment(SwingConstants.CENTER);
+
+        showAverageCalories.setText("Average Calories: ");
+        showAverageCalories.setFont(new Font("Arial", Font.BOLD, 28));
+        showAverageCalories.setHorizontalAlignment(SwingConstants.CENTER);
+
+
+
+
 
 
 ////            String [] dataUps_CalloriesArr  That is just an array for JTable.
@@ -149,13 +183,21 @@ public class Main {
         scrollPane.setBorder(BorderFactory.createEmptyBorder( 0, 50, 20, 50));
 
 
+
+        averagePanel.add(showAveragePushUps);
+        averagePanel.add(showAveragePullUps);
+        averagePanel.add(showAverageSteps);
+        averagePanel.add(showAverageCalories);
+        averagePanel.setBorder(BorderFactory.createEmptyBorder(35,20,35,20));
+
 ///          BorderLayout and adding every buttons variable
         panel.add(pushupsButton);
         panel.add(pullupsButton);
         panel.add(calloriesButton);
         panel.add(runningButton);
 //
-        secondPanel.add(showAverage, BorderLayout.CENTER);
+
+
         secondPanel.add(scrollPane, BorderLayout.SOUTH);
 
 
@@ -164,22 +206,83 @@ public class Main {
 ///          Panel for adding button´s panel and table´s panel
         JPanel mainPanel = new JPanel(new BorderLayout());
         mainPanel.add(panel, BorderLayout.NORTH);
-        mainPanel.add(secondPanel, BorderLayout.CENTER);
+        mainPanel.add(averagePanel, BorderLayout.CENTER);
+        mainPanel.add(secondPanel, BorderLayout.SOUTH);
         mainPanel.addComponentListener(new ComponentAdapter() {
 
-        @Override
-        public void componentShown(ComponentEvent event){
-            for (int i = 0; i<7; i++){
 
-                trakerTabel.setValueAt(addPushUps.pushUpsPerWeek[i], i,1);
+                @Override
+                public void componentShown(ComponentEvent event){
+                    int averagePushUps = 0;
+                    for (int i = 0; i<addPushUps.pushUpsPerWeek.length; i++){
 
-                trakerTabel.setValueAt(addPullUps.pullUpsPerWeek[i], i,2);
+                        averagePushUps += addPushUps.pushUpsPerWeek[i];
+                    }
+                    averagePushUps/=7;
+                    showAveragePushUps.setText("Average Push-Ups: " + averagePushUps);
+                }
+            });
 
-                trakerTabel.setValueAt(addSteps.stepsPerWeek[i], i,3);
 
-                trakerTabel.setValueAt(addCalories.caloriesPerWeek[i], i,4);
+                mainPanel.addComponentListener(new ComponentAdapter() {
+
+                @Override
+                public void componentShown(ComponentEvent event){
+                    int averagePullUps = 0;
+                    for (int i = 0; i<addPullUps.pullUpsPerWeek.length; i++){
+
+                        averagePullUps +=  addPullUps.pullUpsPerWeek[i];
+                    }
+                    averagePullUps/=7;
+                    showAveragePullUps.setText("Average Pull-Ups: " + averagePullUps);
+                }
+            });
+
+                mainPanel.addComponentListener(new ComponentAdapter() {
+
+
+                @Override
+                public void componentShown(ComponentEvent event){
+                    int averageSteps = 0;
+                    for (int i = 0; i<addSteps.stepsPerWeek.length; i++){
+
+                        averageSteps += addSteps.stepsPerWeek[i];
+                    }
+                    averageSteps/=7;
+                    showAverageSteps.setText("Average Steps: " + averageSteps);
+                }
+            });
+
+
+                mainPanel.addComponentListener(new ComponentAdapter() {
+
+                @Override
+                public void componentShown(ComponentEvent event){
+                    int averageCalories = 0;
+                    for (int i = 0; i<addCalories.caloriesPerWeek.length; i++){
+
+                        averageCalories +=  addCalories.caloriesPerWeek[i];
+                    }
+                    averageCalories/=7;
+                    showAverageCalories.setText("Average Calories: "+ averageCalories);
+                }
+            });
+
+        mainPanel.addComponentListener(new ComponentAdapter() {
+
+            @Override
+            public void componentShown(ComponentEvent event){
+                for (int i = 0; i<7; i++){
+
+                    trakerTabel.setValueAt(addPushUps.pushUpsPerWeek[i], i,1);
+
+                    trakerTabel.setValueAt(addPullUps.pullUpsPerWeek[i], i,2);
+
+                    trakerTabel.setValueAt(addSteps.stepsPerWeek[i], i,3);
+
+                    trakerTabel.setValueAt(addCalories.caloriesPerWeek[i], i,4);
+                }
             }
-        }
         });
 //--------------------------------------------------------------------------------------
 ///           Adding mainPanel in container

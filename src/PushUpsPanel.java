@@ -21,7 +21,7 @@ public class PushUpsPanel extends JPanel {
 
 ///         Panel for "Exit/Back" button
         JPanel exitButtonPanel = new JPanel();
-        exitButtonPanel.setBorder(BorderFactory.createEmptyBorder(10,10,10,10));
+        exitButtonPanel.setLayout(new GridLayout(1,1));
 ///         Label for Title: "Push-Ups Menu"
         JLabel pushUpsLabelTitle = new JLabel("PUSH-Ups MENU");
         pushUpsLabelTitle.setFont(new Font("Arial", Font.BOLD, 30)); /// It´s made for the Title beauty
@@ -39,14 +39,12 @@ public class PushUpsPanel extends JPanel {
 
         });
 
-
-
         JButton showPushUpsInfo = new JButton("Show Push-Ups Information");
         showPushUpsInfo.addActionListener(event ->{
                 cardLayout.show(container, "Show Push-Ups Information");
         });
 
-///         Exit button.           Adding "Exit" button in "exitButtonPanel"
+
         JButton exitButton = new JButton("Back>");
         exitButton.addActionListener(event -> {
         cardLayout.show(container,"Main");
@@ -57,7 +55,7 @@ public class PushUpsPanel extends JPanel {
 
 ///         Add variabels in Panel and setting sides by "BorderLayout"
         panelForPushUpsTitle.add(exitButtonPanel, BorderLayout.WEST);
-        panelForPushUpsTitle.add(pushUpsLabelTitle, BorderLayout.CENTER); /// Also I didn´t know that it´s possible to add an BordeLayout inside adding an variable.
+        panelForPushUpsTitle.add(pushUpsLabelTitle, BorderLayout.NORTH); /// Also I didn´t know that it´s possible to add an BordeLayout inside adding an variable.
 
 ///         Panel for buttons
         JPanel panelForButtons = new JPanel(); ///A new Panel for Buttons.

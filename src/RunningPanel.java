@@ -11,12 +11,10 @@ public RunningPanel(CardLayout cardLayout, JPanel container) {
 
     JPanel exitButtonPanel = new JPanel();
     exitButtonPanel.setLayout(new GridLayout(1,1));
-    exitButtonPanel.setBorder(BorderFactory.createEmptyBorder(10,10,10,350));
 
-    JLabel tittleCalories = new JLabel("STEPS Menu");
-    tittleCalories.setHorizontalAlignment(SwingConstants.CENTER);
-    tittleCalories.setFont(new Font("Arial" , Font.BOLD, 30));
-    tittleCalories.setBorder(BorderFactory.createEmptyBorder(25,15,15,15));
+    JLabel tittleSteps = new JLabel("STEPS Menu");
+    tittleSteps.setHorizontalAlignment(SwingConstants.CENTER);
+    tittleSteps.setFont(new Font("Arial" , Font.BOLD, 30));
 
     JButton addStepsButton = new JButton("Add Steps");
     addStepsButton.addActionListener(event ->{
@@ -47,15 +45,11 @@ public RunningPanel(CardLayout cardLayout, JPanel container) {
     exitButtonPanel.add(exitButton);
 
     tittlePanel.add(exitButtonPanel, BorderLayout.WEST);
-    tittlePanel.add(tittleCalories, BorderLayout.NORTH);
+    tittlePanel.add(tittleSteps, BorderLayout.NORTH);
 
     buttonPanel.add(addStepsButton);
     buttonPanel.add(removeSteps);
     buttonPanel.add(showSteps);
-
-
-
-
 
      add(tittlePanel, BorderLayout.NORTH);
      add(buttonPanel, BorderLayout.CENTER);

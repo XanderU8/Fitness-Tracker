@@ -13,20 +13,16 @@ import java.awt.*;
         JPanel titlePanel = new JPanel(new BorderLayout());
         titlePanel.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
 
-
         JPanel buttonPanel = new JPanel();
         buttonPanel.setLayout(new GridLayout(3, 1, 0, 50));
         buttonPanel.setBorder(BorderFactory.createEmptyBorder(90, 260, 90, 260));
 
-
         JPanel exitPanel = new JPanel();
-        exitPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
-
+        exitPanel.setLayout(new GridLayout(1,1));
 
         JLabel caloriesTittle = new JLabel("CALORIES Menu");
         caloriesTittle.setFont(new Font("Arial", Font.BOLD, 30));
         caloriesTittle.setHorizontalAlignment(SwingConstants.CENTER);
-        titlePanel.add(caloriesTittle);
 
         JButton addCaloriesButton = new JButton("Add calories");
         addCaloriesButton.addActionListener(event ->{
@@ -47,6 +43,7 @@ import java.awt.*;
         exitButton.addActionListener(event -> {
             cardLayout.show(container, "Main");
         });
+
         exitPanel.add(exitButton);
 
         titlePanel.add(exitPanel, BorderLayout.WEST);

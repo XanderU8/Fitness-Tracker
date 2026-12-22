@@ -7,10 +7,6 @@ public class PullUpsPanel extends JPanel{
         public PullUpsPanel(CardLayout cardLayout, JPanel container){
                 setLayout(new BorderLayout());
 
-
-
-
-
         JPanel panelForTitle = new JPanel(new BorderLayout());
         panelForTitle.setBorder(BorderFactory.createEmptyBorder(15,15,15,15));
 
@@ -19,7 +15,6 @@ public class PullUpsPanel extends JPanel{
 
         JLabel pullUpsTitle = new JLabel("PULL-Ups MENU");
         pullUpsTitle.setFont(new Font("Arial", Font.BOLD, 30));
-        pullUpsTitle.setBorder(BorderFactory.createEmptyBorder(25,15,15,15));
         pullUpsTitle.setHorizontalAlignment(SwingConstants.CENTER);
         panelForTitle.add(pullUpsTitle);
 

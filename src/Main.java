@@ -199,7 +199,7 @@ public class Main {
 
 ///             And creating an Empty Border.
         JScrollPane scrollPane = new JScrollPane(trakerTabel);
-        scrollPane.setPreferredSize(new Dimension(0,250));
+        scrollPane.setPreferredSize(new Dimension(0,200));
         scrollPane.setBorder(BorderFactory.createEmptyBorder( 0, 50, 20, 50));
 
 

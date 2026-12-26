@@ -11,7 +11,7 @@ public class Main {
 
         UIManager.put("Component.focusWidth",3);  /// That´s the size of tsb´s rings
         UIManager.put("Component.focusColor", Color.BLACK);   ///  Just a color for ring
-        UIManager.put("Panel.background", Color.decode("#F5F1EB")); ///  Color of Background
+        UIManager.put("Panel.background", Color.decode("#EAE0D1")); ///  Color of Background
 
         JFrame window = new JFrame("Menu");
         window.setSize(1000, 800);

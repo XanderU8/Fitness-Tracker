@@ -2,18 +2,23 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
-import java.awt.event.ComponentListener;
 import com.formdev.flatlaf.FlatLightLaf;
 
 public class Main {
     public static void main(String[] args) {
+
+        FlatLightLaf.setup();
+
+        UIManager.put("Component.focusWidth",3);
+        UIManager.put("Component.focusColor", Color.BLACK);
+
 
         JFrame window = new JFrame("Menu");
         window.setSize(1000, 800);
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         FlatLightLaf.setup();
 
-///              CardLayout
+
         CardLayout cardLayout = new CardLayout();
         JPanel container = new JPanel(cardLayout);
 
@@ -28,11 +33,6 @@ public class Main {
         JPanel averagePanel = new JPanel();
         averagePanel.setLayout(new GridLayout(4,1,0,0));
 
-///           Push-Ups Panel
-
-
-
-///           PullUpsPanel
         PullUpsPanel pullUpsPanel = new PullUpsPanel(cardLayout,container);
 
         container.add(pullUpsPanel, "Pull-Ups");
@@ -97,9 +97,6 @@ public class Main {
         secondPanel.setLayout(new BorderLayout(20,20));
 //----------------------------------------------------------------------------------
 
-
-
-
         showAveragePushUps.setText("Average Push-Ups: ");
         showAveragePushUps.setFont(new Font("Arial", Font.BOLD, 28));
         showAveragePushUps.setHorizontalAlignment(SwingConstants.CENTER);
@@ -148,8 +145,6 @@ public class Main {
         JButton pushupsButton = new JButton("PUSH-UPS");
         pushupsButton.setBackground(Color.decode("#E15A09"));
         pushupsButton.setFont(new Font("Arial", Font.BOLD,18));
-        pushupsButton.setFocusPainted(false);
-        pushupsButton.setBorderPainted(false);
         pushupsButton.putClientProperty("JButton.buttonType", "roundRect");
         pushupsButton.addActionListener(event -> {
             cardLayout.show(container, "Push-Ups");
@@ -158,8 +153,6 @@ public class Main {
         JButton pullupsButton = new JButton("PULL-UPS");
         pullupsButton.setBackground(Color.decode("#E15A09"));
         pullupsButton.setFont(new Font("Arial", Font.BOLD,18));
-        pullupsButton.setFocusPainted(false);
-        pullupsButton.setBorderPainted(false);
         pullupsButton.putClientProperty("JButton.buttonType", "roundRect");
         pullupsButton.addActionListener(event -> {
             cardLayout.show(container, "Pull-Ups");
@@ -168,8 +161,6 @@ public class Main {
         JButton calloriesButton = new JButton("CALORIES");
         calloriesButton.setBackground(Color.decode("#E15A09"));
         calloriesButton.setFont(new Font("Arial", Font.BOLD,18));
-        calloriesButton.setFocusPainted(false);
-        calloriesButton.setBorderPainted(false);
         calloriesButton.putClientProperty("JButton.buttonType", "roundRect");
         calloriesButton.addActionListener(event -> {
             cardLayout.show(container, "Calories");
@@ -177,9 +168,7 @@ public class Main {
 
         JButton runningButton = new JButton("STEPS");
         runningButton.setBackground(Color.decode("#E15A09"));
-        runningButton.setFont(new Font("Arial", Font.BOLD,18));
-        runningButton.setFocusPainted(false);
-        runningButton.setBorderPainted(false);
+runningButton.setFont(new Font("Arial", Font.BOLD,18));
         runningButton.putClientProperty("JButton.buttonType", "roundRect");
         runningButton.addActionListener(event -> {
             cardLayout.show(container, "Running");

@@ -9,9 +9,9 @@ public class Main {
 
         FlatLightLaf.setup();
 
-        UIManager.put("Component.focusWidth",3);
-        UIManager.put("Component.focusColor", Color.BLACK);
-
+        UIManager.put("Component.focusWidth",3);  /// That´s the size of tsb´s rings
+        UIManager.put("Component.focusColor", Color.BLACK);   ///  Just a color for ring
+        UIManager.put("Panel.background", Color.decode("#F5F1EB")); ///  Color of Background
 
         JFrame window = new JFrame("Menu");
         window.setSize(1000, 800);
@@ -40,7 +40,6 @@ public class Main {
         AddPushUps addPushUps = new AddPushUps(cardLayout,container);
         container.add(addPushUps, "Add Push-Ups");
 
-///           CaloriesPanel
         CaloriesPanel caloriesPanel = new CaloriesPanel(cardLayout, container);
         container.add(caloriesPanel, "Calories");
 
@@ -85,13 +84,13 @@ public class Main {
 
         PushUpsPanel pushUpsPanel = new PushUpsPanel(cardLayout,container);
         container.add(pushUpsPanel, "Push-Ups");
-///            Panel for Buttons
+
+
         JPanel panel = new JPanel();
         panel.setLayout(new GridLayout(1, 4, 45, 0));
         panel.setBorder(BorderFactory.createEmptyBorder(90, 30, 0, 30)); //A little change by Buttons.
 
 
-///             Panel for Tabel
         JPanel secondPanel = new JPanel();
         secondPanel.setLayout(new GridLayout(2, 1));
         secondPanel.setLayout(new BorderLayout(20,20));
@@ -115,9 +114,6 @@ public class Main {
 
 
 
-
-
-
 ////            String [] dataUps_CalloriesArr  That is just an array for JTable.
         String[] dataUps_CalloriesArr = {
                 "Day:",
@@ -136,12 +132,11 @@ public class Main {
                 {"         FRIDAY", addPushUps.pushUpsPerWeek[4], addPullUps.pullUpsPerWeek[4], addSteps.stepsPerWeek[4], addCalories.caloriesPerWeek[4]},
                 {"         SATURDAY", addPushUps.pushUpsPerWeek[5], addPullUps.pullUpsPerWeek[5], addSteps.stepsPerWeek[5], addCalories.caloriesPerWeek[5]},
                 {"         SUNDAY", addPushUps.pushUpsPerWeek[6], addPullUps.pullUpsPerWeek[6], addSteps.stepsPerWeek[6], addCalories.caloriesPerWeek[6]}
-        }; //// That is also an array for JTable.
-        ///And of cource i have added days for beauty
+        };
+
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-///             Buttons and ActionListener
         JButton pushupsButton = new JButton("PUSH-UPS");
         pushupsButton.setBackground(Color.decode("#E15A09"));
         pushupsButton.setFont(new Font("Arial", Font.BOLD,18));
@@ -168,15 +163,14 @@ public class Main {
 
         JButton runningButton = new JButton("STEPS");
         runningButton.setBackground(Color.decode("#E15A09"));
-runningButton.setFont(new Font("Arial", Font.BOLD,18));
+        runningButton.setFont(new Font("Arial", Font.BOLD,18));
         runningButton.putClientProperty("JButton.buttonType", "roundRect");
         runningButton.addActionListener(event -> {
             cardLayout.show(container, "Running");
         });
-//
+
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-///                 Tracker Table
         JTable trakerTabel = new JTable(data, dataUps_CalloriesArr) { ///Create an Table and adding arrays.
 
             /// @Override for bannig
@@ -186,26 +180,21 @@ runningButton.setFont(new Font("Arial", Font.BOLD,18));
             }   ///That is an another thing to cannot change anything in Table
         };
 
-///             And creating an Empty Border.
         JScrollPane scrollPane = new JScrollPane(trakerTabel);
         scrollPane.setPreferredSize(new Dimension(0,200));
-        scrollPane.setBorder(BorderFactory.createEmptyBorder( 0, 50, 20, 50));
-
+        scrollPane.setBorder(BorderFactory.createEmptyBorder( 0, 50, 30, 50));
 
 
         averagePanel.add(showAveragePushUps);
         averagePanel.add(showAveragePullUps);
         averagePanel.add(showAverageSteps);
         averagePanel.add(showAverageCalories);
-        averagePanel.setBorder(BorderFactory.createEmptyBorder(35,20,35,20));
+        averagePanel.setBorder(BorderFactory.createEmptyBorder(35,20,38,20));
 
-///          BorderLayout and adding every buttons variable
         panel.add(pushupsButton);
         panel.add(pullupsButton);
         panel.add(calloriesButton);
         panel.add(runningButton);
-//
-
 
         secondPanel.add(scrollPane, BorderLayout.SOUTH);
 
@@ -293,12 +282,9 @@ runningButton.setFont(new Font("Arial", Font.BOLD,18));
                 }
             }
         });
-//--------------------------------------------------------------------------------------
-///           Adding mainPanel in container
-        container.add(mainPanel, "Main");
-//--------------------------------------------------------------------------------------
 
-///           Finally, adding container in JFrame "window". And show container by "cardLayout"
+        container.add(mainPanel, "Main");
+
         window.add(container);
         cardLayout.show(container, "Main");
 

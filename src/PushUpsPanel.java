@@ -10,70 +10,72 @@ import javax.swing.table.DefaultTableModel.*; ///using a new import class! "Defa
 public class PushUpsPanel extends JPanel {
 
 
-///         Add public
         public PushUpsPanel(CardLayout cardLayout, JPanel container) {
 
-        setLayout(new BorderLayout());
+                setLayout(new BorderLayout());
 
-///         Panel for Title, and set Border for empty Border
-        JPanel panelForPushUpsTitle = new JPanel(new BorderLayout());
-        panelForPushUpsTitle.setBorder(BorderFactory.createEmptyBorder(15,15,15,15));
+                JPanel panelForPushUpsTitle = new JPanel(new BorderLayout());
+                panelForPushUpsTitle.setBorder(BorderFactory.createEmptyBorder(50, 0, 0, 0));
 
-///         Panel for "Exit/Back" button
-        JPanel exitButtonPanel = new JPanel();
-        exitButtonPanel.setBorder(BorderFactory.createEmptyBorder(10,10,10,10));
-///         Label for Title: "Push-Ups Menu"
-        JLabel pushUpsLabelTitle = new JLabel("PUSH-Ups MENU");
-        pushUpsLabelTitle.setFont(new Font("Arial", Font.BOLD, 30)); /// It´s made for the Title beauty
-        pushUpsLabelTitle.setHorizontalAlignment(SwingConstants.CENTER);
+                JPanel exitButtonPanel = new JPanel();
+                exitButtonPanel.setLayout(new GridLayout(1, 1));
+                exitButtonPanel.setBorder(BorderFactory.createEmptyBorder(0,25,0,0));
 
-///         Push-Ups Buttons: Add, remove, show and average buttons
-        JButton addPushUpsButton = new JButton("Add Push-Ups");
-        addPushUpsButton.addActionListener(event -> {
-            cardLayout.show(container, "Add Push-Ups");
-        });
+                JLabel pushUpsLabelTitle = new JLabel("PUSH-Ups MENU");
+                pushUpsLabelTitle.setFont(new Font("Arial", Font.BOLD, 30));
+                pushUpsLabelTitle.setHorizontalAlignment(SwingConstants.CENTER);
 
-        JButton removePushUpsButton = new JButton("Remove Push-Ups");
-        removePushUpsButton.addActionListener(event -> {
-            cardLayout.show(container, "Remove Push-Ups");
+                JButton addPushUpsButton = new JButton("Add Push-Ups");
+                addPushUpsButton.setFont(new Font("Arial", Font.BOLD, 38));
+                addPushUpsButton.setBackground(Color.decode("#E15A09"));
+                addPushUpsButton.putClientProperty("JButton.buttonType", "roundRect");
+                addPushUpsButton.addActionListener(event -> {
+                        cardLayout.show(container, "Add Push-Ups");
+                });
 
-        });
+                JButton removePushUpsButton = new JButton("Remove Push-Ups");
+                removePushUpsButton.setBackground(Color.decode("#E15A09"));
+                removePushUpsButton.putClientProperty("JButton.buttonType", "roundRect");
+                removePushUpsButton.setFont(new Font("Arial", Font.BOLD, 38));
+                removePushUpsButton.addActionListener(event -> {
+                        cardLayout.show(container, "Remove Push-Ups");
+                });
+
+                JButton showPushUpsInfo = new JButton("Show Push-Ups Information");
+                showPushUpsInfo.setFont(new Font("Arial", Font.BOLD, 38));
+                showPushUpsInfo.setBackground(Color.decode("#E15A09"));
+                showPushUpsInfo.putClientProperty("JButton.buttonType", "roundRect");
+                showPushUpsInfo.addActionListener(event -> {
+                        cardLayout.show(container, "Show Push-Ups Information");
+                });
+
+                JButton exitButton = new JButton("Back>");
+                exitButton.setFont(new Font("Arial", Font.BOLD, 12));
+                exitButton.setPreferredSize(new Dimension(60, 60));
+                exitButton.putClientProperty("JButton.buttonType", "roundRect");
+                exitButton.setBackground(Color.decode("#C19875"));
+                exitButton.setMargin(new Insets(0, 0, 0, 0));  /// Holds the text "Back>" strong in the center
+                exitButton.addActionListener(event -> {
+                        cardLayout.show(container, "Main");
+                });
+
+                exitButtonPanel.add(exitButton);
+
+                panelForPushUpsTitle.add(exitButtonPanel, BorderLayout.WEST);
+                panelForPushUpsTitle.add(pushUpsLabelTitle, BorderLayout.NORTH);
+
+                JPanel panelForButtons = new JPanel();
+                panelForButtons.setLayout(new GridLayout(3, 1, 0, 50));
+                panelForButtons.setBorder(BorderFactory.createEmptyBorder(90, 260, 90, 260));
 
 
+                panelForButtons.add(addPushUpsButton);
+                panelForButtons.add(removePushUpsButton);
+                panelForButtons.add(showPushUpsInfo);
 
-        JButton showPushUpsInfo = new JButton("Show Push-Ups Information");
-        showPushUpsInfo.addActionListener(event ->{
-                cardLayout.show(container, "Show Push-Ups Information");
-        });
-
-///         Exit button.           Adding "Exit" button in "exitButtonPanel"
-        JButton exitButton = new JButton("Back>");
-        exitButton.addActionListener(event -> {
-        cardLayout.show(container,"Main");
-        });
-
-///         Adding variable "exitButton" in panel
-        exitButtonPanel.add(exitButton);
-
-///         Add variabels in Panel and setting sides by "BorderLayout"
-        panelForPushUpsTitle.add(exitButtonPanel, BorderLayout.WEST);
-        panelForPushUpsTitle.add(pushUpsLabelTitle, BorderLayout.CENTER); /// Also I didn´t know that it´s possible to add an BordeLayout inside adding an variable.
-
-///         Panel for buttons
-        JPanel panelForButtons = new JPanel(); ///A new Panel for Buttons.
-        panelForButtons.setLayout(new GridLayout(3,1,0,50));
-        panelForButtons.setBorder(BorderFactory.createEmptyBorder(90,260,90,260));
-
-///         Adding variabels in panel for buttons
-        panelForButtons.add(addPushUpsButton);
-        panelForButtons.add(removePushUpsButton);
-        panelForButtons.add(showPushUpsInfo);
-
-
-///        Just add and set sides with "BorderLayout"
-        add(panelForPushUpsTitle, BorderLayout.NORTH);
-        add(panelForButtons, BorderLayout.CENTER);
-    }
+                add(panelForPushUpsTitle, BorderLayout.NORTH);
+                add(panelForButtons, BorderLayout.CENTER);
+        }
 }
 
 

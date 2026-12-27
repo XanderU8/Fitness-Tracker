@@ -10,18 +10,18 @@ public class AddPullUps extends JPanel {
         setLayout(new BorderLayout());
 
         JPanel tittlePanel = new JPanel(new BorderLayout());
-        tittlePanel.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
+        tittlePanel.setBorder(BorderFactory.createEmptyBorder(50,0,0,0));
 
         JPanel backButtonPanel = new JPanel();
         backButtonPanel.setLayout(new GridLayout(1, 1));
-        backButtonPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        backButtonPanel.setBorder(BorderFactory.createEmptyBorder(0,25,0,0));
 
         JPanel comboBoxPanel = new JPanel();
-        comboBoxPanel.setBorder(BorderFactory.createEmptyBorder(200, 200, 200, 200));
+        comboBoxPanel.setBorder(BorderFactory.createEmptyBorder(200, 120,80, 120));
         comboBoxPanel.setLayout(new GridLayout(1, 1));
 
         JPanel confirmButtonPanel = new JPanel();
-        confirmButtonPanel.setBorder(BorderFactory.createEmptyBorder(60, 100, 30, 100));
+        confirmButtonPanel.setBorder(BorderFactory.createEmptyBorder(0,210,95, 210));
         confirmButtonPanel.setLayout(new GridLayout(1, 1));
 
 
@@ -30,6 +30,9 @@ public class AddPullUps extends JPanel {
         addPullUpsTittle.setHorizontalAlignment(SwingConstants.CENTER);
 
         JComboBox<String> pullUpsDays = new JComboBox<>();
+        pullUpsDays.setBackground(Color.decode("#F6BE8C"));
+        pullUpsDays.putClientProperty("FlatLaf.style", "arc: 50");
+        pullUpsDays.setFont(new Font("Arial", Font.BOLD,32));
         pullUpsDays.addItem("Choose a day...");
         pullUpsDays.addItem("Monday");
         pullUpsDays.addItem("Tuesday");
@@ -40,6 +43,9 @@ public class AddPullUps extends JPanel {
         pullUpsDays.addItem("Sunday");
 
         JButton confirmButton = new JButton("CONFIRM");
+        confirmButton.setBackground(Color.decode("#5BC7AD"));
+        confirmButton.setFont(new Font("Arial", Font.BOLD,20));
+        confirmButton.putClientProperty("JButton.buttonType", "roundRect");
         confirmButton.addActionListener(event -> {
 
             String day = (String) pullUpsDays.getSelectedItem();
@@ -83,6 +89,11 @@ public class AddPullUps extends JPanel {
             });
 
         JButton exitButton = new JButton("Back>");
+        exitButton.setBackground(Color.decode("#C19875"));
+        exitButton.setFont(new Font("Arial", Font.BOLD,12));
+        exitButton.putClientProperty("JButton.buttonType", "roundRect");
+        exitButton.setPreferredSize(new Dimension(60,60));
+        exitButton.setMargin(new Insets(0,0,0,0));
         exitButton.addActionListener(event -> {
             cardLayout.show(container, "Pull-Ups");
         });
@@ -90,7 +101,7 @@ public class AddPullUps extends JPanel {
         backButtonPanel.add(exitButton);
 
         tittlePanel.add(backButtonPanel, BorderLayout.WEST);
-        tittlePanel.add(addPullUpsTittle, BorderLayout.CENTER);
+        tittlePanel.add(addPullUpsTittle, BorderLayout.NORTH);
 
         comboBoxPanel.add(pullUpsDays);
         confirmButtonPanel.add(confirmButton);

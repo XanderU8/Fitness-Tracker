@@ -1,3 +1,5 @@
+import com.formdev.flatlaf.ui.FlatUIUtils;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ComponentAdapter;
@@ -10,22 +12,28 @@ public class ShowSteps extends JPanel {
 
         setLayout(new BorderLayout());
 
-        JPanel tittlePanel = new JPanel(new BorderLayout());
-        tittlePanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        JPanel tittlePanel = new JPanel();
+        tittlePanel.setLayout(new BorderLayout());
+        tittlePanel.setBorder(BorderFactory.createEmptyBorder(50,0,0,0));
 
         JPanel exitButtonPanel = new JPanel();
         exitButtonPanel.setLayout(new GridLayout(1, 1));
         exitButtonPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
         JPanel tablePanel = new JPanel();
-        tablePanel.setLayout(new GridLayout(1, 1));
-        tablePanel.setBorder(BorderFactory.createEmptyBorder(50, 100, 450, 100));
+        tablePanel.setLayout(new BorderLayout());
+        tablePanel.setBorder(BorderFactory.createEmptyBorder(50, 100, 0, 100));
 
-        JLabel tittle = new JLabel("SHOW steps");
+        JLabel tittle = new JLabel("SHOW Steps INFORMATION");
         tittle.setHorizontalAlignment(SwingConstants.CENTER);
-        tittle.setFont(new Font("Arial", Font.BOLD, 50));
+        tittle.setFont(new Font("Arial", Font.BOLD, 55));
 
         JButton exitButton = new JButton("Back>");
+        exitButton.setBackground(Color.decode("#C19875"));
+        exitButton.setFont(new Font("Arial", Font.BOLD, 12));
+        exitButton.putClientProperty("JButton.buttonType", "roundRect");
+        exitButton.setPreferredSize(new Dimension(60, 60));
+        exitButton.setMargin(new Insets(0, 0, 0, 0));
         exitButton.addActionListener(event -> {
             cardLayout.show(container, "Running");
         });
@@ -53,6 +61,11 @@ public class ShowSteps extends JPanel {
             }
         };
 
+        table.setBackground(Color.decode("#F6BE8C"));
+        table.getTableHeader().setBackground(Color.decode("#C19875"));
+        table.setFont(new Font("Arial", Font.BOLD, 15));
+        table.setFillsViewportHeight(true);
+
         addComponentListener(new ComponentAdapter() {
             @Override
             public void componentShown(ComponentEvent event) {
@@ -62,14 +75,40 @@ public class ShowSteps extends JPanel {
             }
         });
 
-        JScrollPane scrollPane = new JScrollPane(table);
+        JScrollPane scrollPane = new JScrollPane(table) {
+            @Override
+            protected void paintComponent(Graphics g) {
+                super.paintComponent(g);
 
-        tablePanel.add(scrollPane);
+                if (getColumnHeader() == null) {
+                    return;
+                }
+
+                Graphics2D g2 = (Graphics2D) g.create();
+
+                g2.clipRect(0, 0, getWidth(),
+                        getColumnHeader().getY() + getColumnHeader().getHeight());
+
+                g2.setColor(table.getTableHeader().getBackground());
+                FlatUIUtils.setRenderingHints(g2);
+
+                FlatUIUtils.paintComponentBackground(
+                        g2, 0, 0, getWidth(), getHeight(),
+                        FlatUIUtils.getBorderFocusWidth(this),
+                        FlatUIUtils.getBorderArc(this)
+                );
+                g2.dispose();
+            }
+        };
+
+        scrollPane.putClientProperty("FlatLaf.style", "arc: 20");
+        table.setPreferredScrollableViewportSize(table.getPreferredSize());
+        tablePanel.add(scrollPane, BorderLayout.NORTH);
 
         exitButtonPanel.add(exitButton);
 
         tittlePanel.add(exitButtonPanel, BorderLayout.WEST);
-        tittlePanel.add(tittle, BorderLayout.CENTER);
+        tittlePanel.add(tittle, BorderLayout.NORTH);
 
         add(tittlePanel, BorderLayout.NORTH);
         add(tablePanel, BorderLayout.CENTER);

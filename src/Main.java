@@ -2,16 +2,23 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
-import java.awt.event.ComponentListener;
+import com.formdev.flatlaf.FlatLightLaf;
+import com.formdev.flatlaf.ui.FlatUIUtils;
 
 public class Main {
     public static void main(String[] args) {
 
+        FlatLightLaf.setup();
+
+//        UIManager.put("Component.focusWidth",3);  /// That´s the size of tsb´s rings
+//        UIManager.put("Component.focusColor", Color.BLACK);   ///  Just a color for ring
+        UIManager.put("Panel.background", Color.decode("#EAE0D1")); ///  Color of Background
+
         JFrame window = new JFrame("Menu");
         window.setSize(1000, 800);
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        FlatLightLaf.setup();
 
-///              CardLayout
         CardLayout cardLayout = new CardLayout();
         JPanel container = new JPanel(cardLayout);
 
@@ -26,11 +33,6 @@ public class Main {
         JPanel averagePanel = new JPanel();
         averagePanel.setLayout(new GridLayout(4,1,0,0));
 
-///           Push-Ups Panel
-
-
-
-///           PullUpsPanel
         PullUpsPanel pullUpsPanel = new PullUpsPanel(cardLayout,container);
 
         container.add(pullUpsPanel, "Pull-Ups");
@@ -38,7 +40,6 @@ public class Main {
         AddPushUps addPushUps = new AddPushUps(cardLayout,container);
         container.add(addPushUps, "Add Push-Ups");
 
-///           CaloriesPanel
         CaloriesPanel caloriesPanel = new CaloriesPanel(cardLayout, container);
         container.add(caloriesPanel, "Calories");
 
@@ -69,9 +70,6 @@ public class Main {
         ShowCaloriesInfo showCaloriesInfo = new ShowCaloriesInfo(cardLayout, container, addCalories.caloriesPerWeek);
         container.add(showCaloriesInfo, "Show calories information");
 
-        AverageCalories averageCalories = new AverageCalories(cardLayout,container);
-        container.add(averageCalories, "Average calories");
-
         AddSteps addSteps = new AddSteps(cardLayout, container);
         container.add(addSteps, "Add steps");
 
@@ -83,20 +81,16 @@ public class Main {
 
         PushUpsPanel pushUpsPanel = new PushUpsPanel(cardLayout,container);
         container.add(pushUpsPanel, "Push-Ups");
-///            Panel for Buttons
+
         JPanel panel = new JPanel();
         panel.setLayout(new GridLayout(1, 4, 45, 0));
         panel.setBorder(BorderFactory.createEmptyBorder(90, 30, 0, 30)); //A little change by Buttons.
 
 
-///             Panel for Tabel
         JPanel secondPanel = new JPanel();
         secondPanel.setLayout(new GridLayout(2, 1));
         secondPanel.setLayout(new BorderLayout(20,20));
 //----------------------------------------------------------------------------------
-
-
-
 
         showAveragePushUps.setText("Average Push-Ups: ");
         showAveragePushUps.setFont(new Font("Arial", Font.BOLD, 28));
@@ -113,9 +107,6 @@ public class Main {
         showAverageCalories.setText("Average Calories: ");
         showAverageCalories.setFont(new Font("Arial", Font.BOLD, 28));
         showAverageCalories.setHorizontalAlignment(SwingConstants.CENTER);
-
-
-
 
 
 
@@ -137,38 +128,46 @@ public class Main {
                 {"         FRIDAY", addPushUps.pushUpsPerWeek[4], addPullUps.pullUpsPerWeek[4], addSteps.stepsPerWeek[4], addCalories.caloriesPerWeek[4]},
                 {"         SATURDAY", addPushUps.pushUpsPerWeek[5], addPullUps.pullUpsPerWeek[5], addSteps.stepsPerWeek[5], addCalories.caloriesPerWeek[5]},
                 {"         SUNDAY", addPushUps.pushUpsPerWeek[6], addPullUps.pullUpsPerWeek[6], addSteps.stepsPerWeek[6], addCalories.caloriesPerWeek[6]}
-        }; //// That is also an array for JTable.
-        ///And of cource i have added days for beauty
+        };
+
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-///             Buttons and ActionListener
-        JButton pushupsButton = new JButton("Push-Ups");
+        JButton pushupsButton = new JButton("PUSH-UPS");
+        pushupsButton.setBackground(Color.decode("#E15A09"));
+        pushupsButton.setFont(new Font("Arial", Font.BOLD,18));
+        pushupsButton.putClientProperty("JButton.buttonType", "roundRect");
         pushupsButton.addActionListener(event -> {
             cardLayout.show(container, "Push-Ups");
         });
 
-        JButton pullupsButton = new JButton("Pull-Ups");
+        JButton pullupsButton = new JButton("PULL-UPS");
+        pullupsButton.setBackground(Color.decode("#E15A09"));
+        pullupsButton.setFont(new Font("Arial", Font.BOLD,18));
+        pullupsButton.putClientProperty("JButton.buttonType", "roundRect");
         pullupsButton.addActionListener(event -> {
             cardLayout.show(container, "Pull-Ups");
         });
 
-        JButton calloriesButton = new JButton("Calories");
+        JButton calloriesButton = new JButton("CALORIES");
+        calloriesButton.setBackground(Color.decode("#E15A09"));
+        calloriesButton.setFont(new Font("Arial", Font.BOLD,18));
+        calloriesButton.putClientProperty("JButton.buttonType", "roundRect");
         calloriesButton.addActionListener(event -> {
             cardLayout.show(container, "Calories");
-
         });
 
-        JButton runningButton = new JButton("Running");
+        JButton runningButton = new JButton("STEPS");
+        runningButton.setBackground(Color.decode("#E15A09"));
+        runningButton.setFont(new Font("Arial", Font.BOLD,18));
+        runningButton.putClientProperty("JButton.buttonType", "roundRect");
         runningButton.addActionListener(event -> {
             cardLayout.show(container, "Running");
-
         });
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-///                 Tracker Table
-        JTable trakerTabel = new JTable(data, dataUps_CalloriesArr) { ///Create an Table and adding arrays.
+        JTable trakerTabel = new JTable(data, dataUps_CalloriesArr) {
 
             /// @Override for bannig
             @Override
@@ -177,29 +176,54 @@ public class Main {
             }   ///That is an another thing to cannot change anything in Table
         };
 
-///             And creating an Empty Border.
-        JScrollPane scrollPane = new JScrollPane(trakerTabel);
-        scrollPane.setPreferredSize(new Dimension(0,250));
-        scrollPane.setBorder(BorderFactory.createEmptyBorder( 0, 50, 20, 50));
+        trakerTabel.setBackground(Color.decode("#F6BE8C"));
+        trakerTabel.getTableHeader().setBackground(Color.decode("#C19875")); ///    getTableHeader()   returns the top row with column names.
+        trakerTabel.setFillsViewportHeight(true);
 
+        JScrollPane scrollPane = new JScrollPane(trakerTabel) {
+            @Override
+            protected void paintComponent(Graphics g) {
+                super.paintComponent(g);
 
+                if (getColumnHeader() == null) {
+                    return;
+                }
+
+                Graphics2D g2 = (Graphics2D) g.create();
+
+                g2.clipRect(0, 0, getWidth(),
+                        getColumnHeader().getY() + getColumnHeader().getHeight());
+
+                g2.setColor(trakerTabel.getTableHeader().getBackground());
+                FlatUIUtils.setRenderingHints(g2);
+
+                FlatUIUtils.paintComponentBackground(
+                        g2, 0, 0, getWidth(), getHeight(),
+                        FlatUIUtils.getBorderFocusWidth(this),
+                        FlatUIUtils.getBorderArc(this)
+                );
+
+                g2.dispose();
+            }
+        };
+
+        scrollPane.putClientProperty("FlatLaf.style", "arc: 20");
+        scrollPane.setPreferredSize(new Dimension(0,180));
+
+        secondPanel.setBorder(BorderFactory.createEmptyBorder( 0, 50, 30, 50));
 
         averagePanel.add(showAveragePushUps);
         averagePanel.add(showAveragePullUps);
         averagePanel.add(showAverageSteps);
         averagePanel.add(showAverageCalories);
-        averagePanel.setBorder(BorderFactory.createEmptyBorder(35,20,35,20));
+        averagePanel.setBorder(BorderFactory.createEmptyBorder(35,20,38,20));
 
-///          BorderLayout and adding every buttons variable
         panel.add(pushupsButton);
         panel.add(pullupsButton);
         panel.add(calloriesButton);
         panel.add(runningButton);
-//
-
 
         secondPanel.add(scrollPane, BorderLayout.SOUTH);
-
 
 //--------------------------------------------------------------------------------------
 
@@ -284,12 +308,9 @@ public class Main {
                 }
             }
         });
-//--------------------------------------------------------------------------------------
-///           Adding mainPanel in container
-        container.add(mainPanel, "Main");
-//--------------------------------------------------------------------------------------
 
-///           Finally, adding container in JFrame "window". And show container by "cardLayout"
+        container.add(mainPanel, "Main");
+
         window.add(container);
         cardLayout.show(container, "Main");
 

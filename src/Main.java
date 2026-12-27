@@ -82,7 +82,6 @@ public class Main {
         PushUpsPanel pushUpsPanel = new PushUpsPanel(cardLayout,container);
         container.add(pushUpsPanel, "Push-Ups");
 
-
         JPanel panel = new JPanel();
         panel.setLayout(new GridLayout(1, 4, 45, 0));
         panel.setBorder(BorderFactory.createEmptyBorder(90, 30, 0, 30)); //A little change by Buttons.

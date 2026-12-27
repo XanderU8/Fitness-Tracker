@@ -9,8 +9,8 @@ public class Main {
 
         FlatLightLaf.setup();
 
-        UIManager.put("Component.focusWidth",3);  /// That´s the size of tsb´s rings
-        UIManager.put("Component.focusColor", Color.BLACK);   ///  Just a color for ring
+//        UIManager.put("Component.focusWidth",3);  /// That´s the size of tsb´s rings
+//        UIManager.put("Component.focusColor", Color.BLACK);   ///  Just a color for ring
         UIManager.put("Panel.background", Color.decode("#EAE0D1")); ///  Color of Background
 
         JFrame window = new JFrame("Menu");
@@ -171,7 +171,7 @@ public class Main {
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-        JTable trakerTabel = new JTable(data, dataUps_CalloriesArr) { ///Create an Table and adding arrays.
+        JTable trakerTabel = new JTable(data, dataUps_CalloriesArr) {
 
             /// @Override for bannig
             @Override
@@ -179,10 +179,15 @@ public class Main {
                 return false;
             }   ///That is an another thing to cannot change anything in Table
         };
+        trakerTabel.setBackground(Color.decode("#C19875"));
+        trakerTabel.getTableHeader().setBackground(Color.decode("#C19875")); ///    getTableHeader()   returns the top row with column names.
+        trakerTabel.setFillsViewportHeight(true);
 
         JScrollPane scrollPane = new JScrollPane(trakerTabel);
-        scrollPane.setPreferredSize(new Dimension(0,200));
-        scrollPane.setBorder(BorderFactory.createEmptyBorder( 0, 50, 30, 50));
+        scrollPane.putClientProperty("FlatLaf.style", "arc: 20");
+        scrollPane.setPreferredSize(new Dimension(0,180));
+
+        secondPanel.setBorder(BorderFactory.createEmptyBorder( 0, 50, 30, 50));
 
 
         averagePanel.add(showAveragePushUps);

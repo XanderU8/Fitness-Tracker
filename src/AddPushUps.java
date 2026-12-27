@@ -14,9 +14,9 @@ public class AddPushUps extends JPanel {
                 JPanel panelForTitle = new JPanel(new BorderLayout());
                 panelForTitle.setBorder(BorderFactory.createEmptyBorder(50, 0, 0, 0));
 
-                JPanel panelForJCombo = new JPanel();
-                panelForJCombo.setLayout(new GridLayout(1, 1));
-                panelForJCombo.setBorder(BorderFactory.createEmptyBorder(200, 120, 45, 120));
+                JPanel comboBoxPanel = new JPanel();
+                comboBoxPanel.setLayout(new GridLayout(1, 1));
+                comboBoxPanel.setBorder(BorderFactory.createEmptyBorder(200, 120, 80, 120));
 
                 JPanel panelForExit = new JPanel();
                 panelForExit.setLayout(new GridLayout(1, 1));
@@ -24,12 +24,12 @@ public class AddPushUps extends JPanel {
 
                 JPanel confirmButtonPanel = new JPanel();
                 confirmButtonPanel.setLayout(new GridLayout(1, 1));
-                confirmButtonPanel.setBorder(BorderFactory.createEmptyBorder(0, 210, 150,210));
+                confirmButtonPanel.setBorder(BorderFactory.createEmptyBorder(0, 210, 95, 210));
 
 
                 JLabel tittleAddPushUps = new JLabel("Add PUSH-Ups Menu");
                 tittleAddPushUps.setHorizontalAlignment(SwingConstants.CENTER);
-                tittleAddPushUps.setFont(new Font("Arial", Font.BOLD, 45));
+                tittleAddPushUps.setFont(new Font("Arial", Font.BOLD, 50));
 
 
                 JComboBox<String> days = new JComboBox<>();
@@ -46,9 +46,8 @@ public class AddPushUps extends JPanel {
                 days.addItem("Sunday");
 
 
-                JButton confirmButton = new JButton("Confirm");
+                JButton confirmButton = new JButton("CONFIRM");
                 confirmButton.setBackground(Color.decode("#5BC7AD"));
-                confirmButton.setMargin(new Insets(0, 0, 0, 0));
                 confirmButton.setFont(new Font("Arial", Font.BOLD, 20));
                 confirmButton.putClientProperty("JButton.buttonType", "roundRect");
                 confirmButton.addActionListener(event -> {
@@ -59,7 +58,6 @@ public class AddPushUps extends JPanel {
                                 JOptionPane.showMessageDialog(this, "Please choose a day!");
                                 return;
                         }
-
                         String question = JOptionPane.showInputDialog("How many Push-Ups have you done?");
 
                         try {
@@ -108,10 +106,10 @@ public class AddPushUps extends JPanel {
                 panelForTitle.add(panelForExit, BorderLayout.WEST);
                 panelForTitle.add(tittleAddPushUps, BorderLayout.NORTH);
 
-                panelForJCombo.add(days);
+                comboBoxPanel.add(days);
 
                 add(panelForTitle, BorderLayout.NORTH);
-                add(panelForJCombo, BorderLayout.CENTER);
+                add(comboBoxPanel, BorderLayout.CENTER);
                 add(confirmButtonPanel, BorderLayout.SOUTH);
 
                 setVisible(true);

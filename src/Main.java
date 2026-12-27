@@ -70,9 +70,6 @@ public class Main {
         ShowCaloriesInfo showCaloriesInfo = new ShowCaloriesInfo(cardLayout, container, addCalories.caloriesPerWeek);
         container.add(showCaloriesInfo, "Show calories information");
 
-        AverageCalories averageCalories = new AverageCalories(cardLayout,container);
-        container.add(averageCalories, "Average calories");
-
         AddSteps addSteps = new AddSteps(cardLayout, container);
         container.add(addSteps, "Add steps");
 

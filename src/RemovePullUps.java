@@ -28,6 +28,7 @@ public class RemovePullUps extends JPanel {
 
         JComboBox<String> days = new JComboBox<>();
         days.setBackground(Color.decode("#F6BE8C"));
+        days.putClientProperty("JButton.buttonType", "roundRect");
         days.setFont(new Font("Arial", Font.BOLD, 32));
         days.putClientProperty("FlatLaf.style", "arc: 50");
         days.addItem("Choose a day...");

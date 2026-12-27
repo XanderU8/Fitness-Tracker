@@ -3,6 +3,7 @@ import java.awt.*;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 import com.formdev.flatlaf.FlatLightLaf;
+import com.formdev.flatlaf.ui.FlatUIUtils;
 
 public class Main {
     public static void main(String[] args) {
@@ -17,7 +18,6 @@ public class Main {
         window.setSize(1000, 800);
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         FlatLightLaf.setup();
-
 
         CardLayout cardLayout = new CardLayout();
         JPanel container = new JPanel(cardLayout);
@@ -175,16 +175,42 @@ public class Main {
                 return false;
             }   ///That is an another thing to cannot change anything in Table
         };
-        trakerTabel.setBackground(Color.decode("#C19875"));
+
+        trakerTabel.setBackground(Color.decode("#F6BE8C"));
         trakerTabel.getTableHeader().setBackground(Color.decode("#C19875")); ///    getTableHeader()   returns the top row with column names.
         trakerTabel.setFillsViewportHeight(true);
 
-        JScrollPane scrollPane = new JScrollPane(trakerTabel);
+        JScrollPane scrollPane = new JScrollPane(trakerTabel) {
+            @Override
+            protected void paintComponent(Graphics g) {
+                super.paintComponent(g);
+
+                if (getColumnHeader() == null) {
+                    return;
+                }
+
+                Graphics2D g2 = (Graphics2D) g.create();
+
+                g2.clipRect(0, 0, getWidth(),
+                        getColumnHeader().getY() + getColumnHeader().getHeight());
+
+                g2.setColor(trakerTabel.getTableHeader().getBackground());
+                FlatUIUtils.setRenderingHints(g2);
+
+                FlatUIUtils.paintComponentBackground(
+                        g2, 0, 0, getWidth(), getHeight(),
+                        FlatUIUtils.getBorderFocusWidth(this),
+                        FlatUIUtils.getBorderArc(this)
+                );
+
+                g2.dispose();
+            }
+        };
+
         scrollPane.putClientProperty("FlatLaf.style", "arc: 20");
         scrollPane.setPreferredSize(new Dimension(0,180));
 
         secondPanel.setBorder(BorderFactory.createEmptyBorder( 0, 50, 30, 50));
-
 
         averagePanel.add(showAveragePushUps);
         averagePanel.add(showAveragePullUps);
@@ -198,7 +224,6 @@ public class Main {
         panel.add(runningButton);
 
         secondPanel.add(scrollPane, BorderLayout.SOUTH);
-
 
 //--------------------------------------------------------------------------------------
 
